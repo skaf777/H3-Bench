@@ -1,0 +1,344 @@
+{
+  "run": "0011",
+  "method_id": "05",
+  "method": "De-Smear V3-B RF",
+  "model": "minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors",
+  "active_loras": [
+    {
+      "model": "minimax_h3_turbo_v4_step600_ema.safetensors",
+      "strength": 0.15,
+      "clip_strength": null
+    },
+    {
+      "model": "minimax_h3_dmad_full_dareties_v4_step600_comfy_fro.safetensors",
+      "strength": 0.78,
+      "clip_strength": 0.78
+    },
+    {
+      "model": "MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_10.safetensors",
+      "strength": 0.85,
+      "clip_strength": 0.85
+    },
+    {
+      "model": "Orion-Expedition-H3.safetensors",
+      "strength": 0.6,
+      "clip_strength": 0.6
+    },
+    {
+      "model": "minimax_h3_open_regenerate_2k_ic_lora_avg_rank_21_bf16.safetensors",
+      "strength": 1,
+      "clip_strength": null
+    },
+    {
+      "model": "minimax_h3_lms_v1.0_r64.safetensors",
+      "strength": 0.7,
+      "clip_strength": null
+    },
+    {
+      "model": "anygamerenderer_lora.safetensors",
+      "strength": 1,
+      "clip_strength": null
+    }
+  ],
+  "passes": [
+    {
+      "sampler": "euler",
+      "scheduler": "simple",
+      "sigma_source": "BasicScheduler",
+      "sigmas": null,
+      "steps": 10,
+      "denoise": 1,
+      "inject": null,
+      "observed_progress_max": null
+    },
+    {
+      "sampler": "MiniMaxH3DMADReNoiseSampler",
+      "scheduler": "distilled_2step",
+      "sigma_source": "MiniMaxH3UpscaleSchedule",
+      "sigmas": null,
+      "steps": 2,
+      "denoise": null,
+      "inject": 0.42,
+      "observed_progress_max": null
+    },
+    {
+      "sampler": "euler",
+      "scheduler": "simple",
+      "sigma_source": "BasicScheduler",
+      "sigmas": null,
+      "steps": 4,
+      "denoise": 0.3,
+      "inject": null,
+      "observed_progress_max": 4
+    }
+  ],
+  "acceleration_and_upscale": [
+    {
+      "method": "ModelAttentionBackend",
+      "parameters": {
+        "attention": "comfy kitchen attention"
+      }
+    },
+    {
+      "method": "BlockSparseAttention",
+      "parameters": {
+        "selection": "sol-attn",
+        "selection.tau": 1.3,
+        "min_tokens": 12288
+      }
+    },
+    {
+      "method": "MiniMaxH3TemporalUpscaler",
+      "parameters": {
+        "checkpoint": "minimax_h3_temporal_upscaler_4x_desmear_v3b_rf_exp_bf16.safetensors",
+        "motion_mode": "auto_adaptive_4x_bursts (1x/2x/3x/4x, fast 10s)",
+        "rf_steps": "1"
+      }
+    },
+    {
+      "method": "MiniMaxH3UpscaleSchedule",
+      "parameters": {
+        "scheduler": "distilled_2step",
+        "inject": 0.42
+      }
+    },
+    {
+      "method": "MinimaxH3LatentUpscaler3D",
+      "parameters": {
+        "model_name": "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
+        "mode": "megapixels",
+        "mode.megapixels": 2,
+        "align": 32,
+        "precision": "fp16"
+      }
+    },
+    {
+      "method": "MiniMaxH3ICUpscaleCondition",
+      "parameters": {}
+    },
+    {
+      "method": "FL_RIFE",
+      "parameters": {
+        "multiplier": 2,
+        "ensemble": true,
+        "ckpt_name": "rife49"
+      }
+    },
+    {
+      "method": "RTXVideoSuperResolution",
+      "parameters": {
+        "strength": 1,
+        "quality": "ULTRA"
+      }
+    },
+    {
+      "method": "RTXVideoSuperResolution",
+      "parameters": {
+        "strength": 1,
+        "quality": "DENOISE_MEDIUM"
+      }
+    },
+    {
+      "method": "RTXVideoSuperResolution",
+      "parameters": {
+        "strength": 1,
+        "quality": "DEBLUR_MEDIUM"
+      }
+    }
+  ],
+  "final_processing": "RIFE49 x2 ensemble; NVIDIA ULTRA x1.1, DENOISE_MEDIUM, DEBLUR_MEDIUM",
+  "user_assessment": null,
+  "user_decision": null,
+  "status": "completed",
+  "error_category": null,
+  "total_seconds": 166.011,
+  "outputs": {
+    "Draft": {
+      "width": 960,
+      "height": 544,
+      "fps": 24,
+      "frames": 124,
+      "sound": "aac",
+      "duration": "5.166667",
+      "audio_duration": "5.152000"
+    },
+    "HD": {
+      "width": 1920,
+      "height": 1088,
+      "fps": 24,
+      "frames": 124,
+      "sound": "aac",
+      "duration": "5.166667",
+      "audio_duration": "5.152000"
+    },
+    "Final": {
+      "width": 2112,
+      "height": 1200,
+      "fps": 48,
+      "frames": 247,
+      "sound": "aac",
+      "duration": "5.145833",
+      "audio_duration": "5.120000"
+    }
+  },
+  "stages": {
+    "Подготовка": {
+      "seconds": 1.646,
+      "peak_gpu_gib": 1.251953125
+    },
+    "easy cleanGpuUsed #1166": {
+      "seconds": 0.022,
+      "peak_gpu_gib": null
+    },
+    "MiniMaxH3TemporalUpscaler #865": {
+      "seconds": 0.073,
+      "peak_gpu_gib": null
+    },
+    "BasicScheduler #1168": {
+      "seconds": 0.036,
+      "peak_gpu_gib": null
+    },
+    "MiniMaxH3CropMotionWindow #866": {
+      "seconds": 0.021,
+      "peak_gpu_gib": null
+    },
+    "MiniMaxH3UpscaleSchedule #867": {
+      "seconds": 0.036,
+      "peak_gpu_gib": null
+    },
+    "BasicGuider #869": {
+      "seconds": 0.019,
+      "peak_gpu_gib": null
+    },
+    "Второй сэмплер": {
+      "seconds": 0.048,
+      "peak_gpu_gib": null
+    },
+    "MiniMaxH3MergeMotionWindow #874": {
+      "seconds": 0.936,
+      "peak_gpu_gib": 1.220703125
+    },
+    "MiniMaxH3TemporalVAEDecode #875": {
+      "seconds": 2.611,
+      "peak_gpu_gib": 3.564453125
+    },
+    "Запись Draft": {
+      "seconds": 2.737,
+      "peak_gpu_gib": 2.783203125
+    },
+    "LTXVSeparateAVLatent #1159": {
+      "seconds": 0.025,
+      "peak_gpu_gib": null
+    },
+    "MinimaxH3LatentUpscaler3D #1160": {
+      "seconds": 3.828,
+      "peak_gpu_gib": 16.908203125
+    },
+    "LTXVConcatAVLatent #1161": {
+      "seconds": 0.029,
+      "peak_gpu_gib": null
+    },
+    "MiniMaxH3ReferenceToVideo #1162": {
+      "seconds": 17.35,
+      "peak_gpu_gib": 19.470703125
+    },
+    "MiniMaxH3ICUpscaleCondition #1170": {
+      "seconds": 0.024,
+      "peak_gpu_gib": null
+    },
+    "BasicGuider #1169": {
+      "seconds": 0.022,
+      "peak_gpu_gib": null
+    },
+    "Третий сэмплер": {
+      "seconds": 81.769,
+      "peak_gpu_gib": 30.931640625
+    },
+    "MiniMaxH3TemporalVAEDecode #1175": {
+      "seconds": 8.037,
+      "peak_gpu_gib": 10.001953125
+    },
+    "easy cleanGpuUsed #1177": {
+      "seconds": 0.046,
+      "peak_gpu_gib": null
+    },
+    "Запись HD": {
+      "seconds": 10.61,
+      "peak_gpu_gib": 1.220703125
+    },
+    "FL_RIFE #1178": {
+      "seconds": 15.338,
+      "peak_gpu_gib": 2.845703125
+    },
+    "RTXVideoSuperResolution #1179": {
+      "seconds": 3.257,
+      "peak_gpu_gib": 2.169921875
+    },
+    "RTXVideoSuperResolution #1180": {
+      "seconds": 3.516,
+      "peak_gpu_gib": 2.095703125
+    },
+    "RTXVideoSuperResolution #1181": {
+      "seconds": 3.71,
+      "peak_gpu_gib": 2.095703125
+    },
+    "Запись Final": {
+      "seconds": 10.264,
+      "peak_gpu_gib": 1.251953125
+    }
+  },
+  "peak_gpu_gib": 30.931640625,
+  "cache": {
+    "node_count": 45,
+    "skipped_stages": [
+      "UNETLoader #100",
+      "PrimitiveFloat #111",
+      "ResolutionSelector #112",
+      "LoadImage #117",
+      "KSamplerSelect #1171",
+      "RandomNoise #1172",
+      "ModelAttentionBackend #120",
+      "LoadImage #133",
+      "LoadImage #134",
+      "BasicGuider #145",
+      "Первый сэмплер",
+      "RandomNoise #155",
+      "LTXVSeparateAVLatent #156",
+      "VAEDecodeAudio #159",
+      "KSamplerSelect #164",
+      "BasicScheduler #165",
+      "SeedGenerator #213",
+      "ModelPreviewOverrideKJ #214",
+      "MiniMaxH3TurboLoRA #270",
+      "JWImageResizeByLongerSide #275",
+      "JWImageResizeByLongerSide #276",
+      "JWImageResizeByLongerSide #277",
+      "JWImageResizeByLongerSide #278",
+      "LoadImage #28",
+      "MiniMaxH3SigmaShift #282",
+      "LoadImage #29",
+      "LoadImage #30",
+      "CLIPLoader #33",
+      "Lora Loader (LoraManager) #349",
+      "LoraLoaderModelOnly #439",
+      "BlockSparseAttention #440",
+      "LoraLoaderModelOnly #441",
+      "VAELoader #5",
+      "JWImageResizeByLongerSide #506",
+      "JWImageResizeByLongerSide #526",
+      "MiniMaxH3ReferenceToVideoAutoCache #614",
+      "ComfyMathExpression #66",
+      "BranchNode #769",
+      "MiniMaxH3CrispVAELoader #777",
+      "LoraLoaderModelOnly #778",
+      "VHS_LoadAudioUpload #787",
+      "MiniMaxH3DMADReNoiseSampler #870",
+      "RandomNoise #871",
+      "PrimitiveStringMultiline #973",
+      "VHS_LoadVideo #974"
+    ],
+    "input_preparation_reused": true
+  },
+  "technical_check": "Full video and audio decode passed",
+  "visual_review": null
+}
