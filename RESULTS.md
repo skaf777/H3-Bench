@@ -18,6 +18,7 @@
 | [0014](reports/0014.json) | 08 · VOVR Fast | completed | — | — | 154.197 | 10.096 | 39 |
 | [0015](reports/0015.json) | 15 · Steppe 4 | completed | — | — | 79.150 | 10.221 | 39 |
 | [0016](reports/0016.json) | 16 · 2D IC | completed | — | 80.676 | 143.546 | 29.189 | 43 |
+| [0017](reports/0017.json) | 17 · FaceRefine | completed | — | 81.396 | 187.566 | 31.160 | 49 |
 
 ## Generation time, seconds
 
@@ -38,6 +39,7 @@
 0014  ███████████████  154.197
 0015  ████████  79.150
 0016  ██████████████  143.546
+0017  ███████████████████  187.566
 ~~~
 
 ## Device-wide peak, GiB
@@ -59,6 +61,7 @@
 0014  ██████████  10.096
 0015  ██████████  10.221
 0016  █████████████████████████████  29.189
+0017  ███████████████████████████████  31.160
 ~~~
 
 Stage time includes weight loading. GPU memory is sampled roughly every two seconds across the entire device. Cache reuse and skipped sampler stages affect elapsed time. Missing values are null in JSON.
