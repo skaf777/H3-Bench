@@ -11,6 +11,7 @@
 | [0007](reports/0007.json) | 01 · RES Multistep Beta | completed | 75.960 | 81.973 | 269.297 | 31.252 | 38 |
 | [0008](reports/0008.json) | 14 · Turbo Ref2VA 4 | completed | 28.284 | 81.866 | 219.189 | 31.283 | 38 |
 | [0009](reports/0009.json) | 03 · Pi-H3 4 | completed | 31.339 | 82.277 | 223.853 | 31.314 | 38 |
+| [0010](reports/0010.json) | 04 · De-Smear V3 | completed | — | 0.055 | 167.035 | 30.963 | 44 |
 
 ## Generation time, seconds
 
@@ -24,6 +25,7 @@
 0007  ███████████████████████████  269.297
 0008  ██████████████████████  219.189
 0009  ██████████████████████  223.853
+0010  █████████████████  167.035
 ~~~
 
 ## Device-wide peak, GiB
@@ -38,6 +40,7 @@
 0007  ███████████████████████████████  31.252
 0008  ███████████████████████████████  31.283
 0009  ███████████████████████████████  31.314
+0010  ███████████████████████████████  30.963
 ~~~
 
 Stage time includes weight loading. GPU memory is sampled roughly every two seconds across the entire device. Cache reuse and skipped sampler stages affect elapsed time. Missing values are null in JSON.
