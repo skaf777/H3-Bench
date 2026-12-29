@@ -8,6 +8,7 @@
 | [0004](reports/0004.json) | 02 · Accelerator Balanced | completed | 50.643 | 81.804 | 237.736 | 31.189 | 38 |
 | [0005](reports/0005.json) | 11 · Accelerator Reference Cache | completed | 66.355 | 81.972 | 253.187 | 31.252 | 38 |
 | [0006](reports/0006.json) | 12 · Accelerator Max Speed | completed | 49.184 | 81.801 | 241.632 | 31.221 | 38 |
+| [0007](reports/0007.json) | 01 · RES Multistep Beta | completed | 75.960 | 81.973 | 269.297 | 31.252 | 38 |
 
 ## Generation time, seconds
 
@@ -18,6 +19,7 @@
 0004  ████████████████████████  237.736
 0005  █████████████████████████  253.187
 0006  ████████████████████████  241.632
+0007  ███████████████████████████  269.297
 ~~~
 
 ## Device-wide peak, GiB
@@ -29,6 +31,7 @@
 0004  ███████████████████████████████  31.189
 0005  ███████████████████████████████  31.252
 0006  ███████████████████████████████  31.221
+0007  ███████████████████████████████  31.252
 ~~~
 
 Stage time includes weight loading. GPU memory is sampled roughly every two seconds across the entire device. Cache reuse and skipped sampler stages affect elapsed time. Missing values are null in JSON.
