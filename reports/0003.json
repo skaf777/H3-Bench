@@ -1,0 +1,195 @@
+{
+  "run": "0003",
+  "method_id": "10",
+  "method": "10 Euler 8 + IC 4 / 3D",
+  "model": "minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors",
+  "active_loras": [
+    {
+      "model": "minimax_h3_turbo_v4_step600_ema.safetensors",
+      "strength": 0.15,
+      "clip_strength": null
+    },
+    {
+      "model": "anygamerenderer_lora.safetensors",
+      "strength": 1,
+      "clip_strength": null
+    },
+    {
+      "model": "minimax_h3_open_regenerate_2k_ic_lora_avg_rank_21_bf16.safetensors",
+      "strength": 1,
+      "clip_strength": null
+    },
+    {
+      "model": "minimax_h3_lms_v1.0_r64.safetensors",
+      "strength": 0.7,
+      "clip_strength": null
+    },
+    {
+      "model": "minimax_h3_dmad_full_dareties_v4_step600_comfy_fro.safetensors",
+      "strength": 0.78,
+      "clip_strength": 0.78
+    },
+    {
+      "model": "MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_10.safetensors",
+      "strength": 0.85,
+      "clip_strength": 0.85
+    },
+    {
+      "model": "Orion-Expedition-H3.safetensors",
+      "strength": 0.6,
+      "clip_strength": 0.6
+    }
+  ],
+  "passes": [
+    {
+      "sampler": "euler",
+      "scheduler": "simple",
+      "sigma_source": "BasicScheduler",
+      "sigmas": null,
+      "steps": 8,
+      "denoise": 1
+    },
+    {
+      "sampler": "euler",
+      "scheduler": "simple",
+      "sigma_source": "BasicScheduler",
+      "sigmas": null,
+      "steps": 4,
+      "denoise": 0.3
+    }
+  ],
+  "acceleration": {
+    "attention": "Comfy Kitchen",
+    "ic_attention": "sol-attn",
+    "tau": 1.3,
+    "min_tokens": 12288,
+    "extra_accelerator": false
+  },
+  "upscale": {
+    "latent": "minimax_h3_latent_upscaler_3d_conv_v1_fp16",
+    "target_megapixels": 2,
+    "align": 32,
+    "dtype": "fp16",
+    "temporal_chunking": true,
+    "force_unload": true,
+    "final": [
+      "NVIDIA ULTRA x1.1",
+      "NVIDIA DENOISE_MEDIUM",
+      "NVIDIA DEBLUR_MEDIUM"
+    ],
+    "interpolation": "RIFE49 x2 ensemble"
+  },
+  "cache": {
+    "autocache_enabled": true,
+    "observation": "Reference and text preparation reused.",
+    "node_count": 39,
+    "skipped_measured_stages": [
+      "Подготовка референсов и текста",
+      "Очистка №1040"
+    ]
+  },
+  "user_assessment": null,
+  "user_decision": null,
+  "status": "completed",
+  "error_category": null,
+  "total_seconds": 249.489,
+  "peak_gpu_gib": 31.251953125,
+  "outputs": {
+    "Draft": {
+      "width": 960,
+      "height": 544,
+      "fps": 24,
+      "frames": 124
+    },
+    "HD": {
+      "width": 1920,
+      "height": 1088,
+      "fps": 24,
+      "frames": 124
+    },
+    "Final": {
+      "width": 2112,
+      "height": 1200,
+      "fps": 48,
+      "frames": 247
+    }
+  },
+  "stages": {
+    "Первый сэмплер": {
+      "seconds": 61.904,
+      "peak_gpu_gib": 25.384765625
+    },
+    "Второй сэмплер": {
+      "seconds": 81.962,
+      "peak_gpu_gib": 30.962890625
+    },
+    "3D-апскейл": {
+      "seconds": 27.596,
+      "peak_gpu_gib": 31.251953125
+    },
+    "Подготовка IC": {
+      "seconds": 17.829,
+      "peak_gpu_gib": 16.783203125
+    },
+    "Сборка AV-латента": {
+      "seconds": 0.001,
+      "peak_gpu_gib": null
+    },
+    "Декодирование Draft": {
+      "seconds": 2.446,
+      "peak_gpu_gib": 23.501953125
+    },
+    "Декодирование звука": {
+      "seconds": 0.403,
+      "peak_gpu_gib": null
+    },
+    "Декодирование HD": {
+      "seconds": 6.889,
+      "peak_gpu_gib": 28.564453125
+    },
+    "Подготовка референсов и текста": {
+      "seconds": null,
+      "peak_gpu_gib": null
+    },
+    "RIFE ×2": {
+      "seconds": 15.135,
+      "peak_gpu_gib": 2.876953125
+    },
+    "Очистка №1040": {
+      "seconds": null,
+      "peak_gpu_gib": null
+    },
+    "Очистка №1044": {
+      "seconds": 0.314,
+      "peak_gpu_gib": null
+    },
+    "NVIDIA ULTRA": {
+      "seconds": 2.612,
+      "peak_gpu_gib": 2.201171875
+    },
+    "NVIDIA DENOISE": {
+      "seconds": 4.226,
+      "peak_gpu_gib": 2.126953125
+    },
+    "NVIDIA DEBLUR": {
+      "seconds": 2.538,
+      "peak_gpu_gib": 2.126953125
+    },
+    "Запись Draft": {
+      "seconds": 2.919,
+      "peak_gpu_gib": 22.783203125
+    },
+    "Запись HD": {
+      "seconds": 10.333,
+      "peak_gpu_gib": 1.283203125
+    },
+    "Запись Final": {
+      "seconds": 11.697,
+      "peak_gpu_gib": 1.283203125
+    },
+    "Остальная подготовка и переходы": {
+      "seconds": 0.687,
+      "peak_gpu_gib": 1.283203125
+    }
+  }
+}
