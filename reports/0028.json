@@ -1,0 +1,315 @@
+{
+  "run": "0028",
+  "method_id": "21",
+  "method": "DWD UltraFrame 2+1",
+  "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "active_loras": [
+    {
+      "model": "DWD_Ultraframe.safetensors",
+      "strength": 1,
+      "clip_strength": null
+    }
+  ],
+  "passes": [
+    {
+      "sampler": "euler",
+      "scheduler": "DWDUltraFrameConfig",
+      "sigma_source": "DWDUltraFrameConfig",
+      "sigmas": [
+        0.9965,
+        0.9404,
+        0.7198
+      ],
+      "steps": 2,
+      "denoise": null,
+      "inject": null,
+      "observed_progress_max": 2
+    },
+    {
+      "sampler": "euler",
+      "scheduler": "DWDUltraFrameConfig",
+      "sigma_source": "DWDUltraFrameConfig",
+      "sigmas": [
+        0.7198,
+        0.0
+      ],
+      "steps": 1,
+      "denoise": null,
+      "inject": null,
+      "observed_progress_max": 1
+    }
+  ],
+  "acceleration_and_upscale": [
+    {
+      "method": "LatentUpscaleModelLoader",
+      "parameters": {
+        "model_name": "h3_upscaler_lms_v0.1.safetensors"
+      }
+    },
+    {
+      "method": "MiniMaxH3LatentUpscaleWithModel",
+      "parameters": {}
+    },
+    {
+      "method": "FL_RIFE",
+      "parameters": {
+        "multiplier": 2,
+        "ensemble": true,
+        "ckpt_name": "rife49"
+      }
+    },
+    {
+      "method": "RTXVideoSuperResolution",
+      "parameters": {
+        "strength": 1,
+        "quality": "ULTRA"
+      }
+    },
+    {
+      "method": "RTXVideoSuperResolution",
+      "parameters": {
+        "strength": 1,
+        "quality": "DENOISE_MEDIUM"
+      }
+    },
+    {
+      "method": "RTXVideoSuperResolution",
+      "parameters": {
+        "strength": 1,
+        "quality": "DEBLUR_MEDIUM"
+      }
+    }
+  ],
+  "final_processing": "RIFE49 x2 ensemble; NVIDIA ULTRA x1.1, DENOISE_MEDIUM, DEBLUR_MEDIUM",
+  "user_assessment": null,
+  "user_decision": null,
+  "status": "completed",
+  "error_category": null,
+  "total_seconds": 151.3,
+  "outputs": {
+    "HD": {
+      "width": 1920,
+      "height": 1088,
+      "fps": 24,
+      "frames": 124,
+      "sound": "aac",
+      "duration": "5.166667",
+      "audio_duration": "5.152000"
+    },
+    "Final": {
+      "width": 2112,
+      "height": 1200,
+      "fps": 48,
+      "frames": 247,
+      "sound": "aac",
+      "duration": "5.145833",
+      "audio_duration": "5.120000"
+    }
+  },
+  "stages": {
+    "Подготовка": {
+      "seconds": 0.786,
+      "peak_gpu_gib": 2.2470703125
+    },
+    "KSamplerSelect #1092": {
+      "seconds": 0.067,
+      "peak_gpu_gib": null
+    },
+    "SeedGenerator #213": {
+      "seconds": 0.03,
+      "peak_gpu_gib": null
+    },
+    "RandomNoise #1093": {
+      "seconds": 0.089,
+      "peak_gpu_gib": null
+    },
+    "H3BenchGuard #865": {
+      "seconds": 0.029,
+      "peak_gpu_gib": null
+    },
+    "BasicGuider #820": {
+      "seconds": 0.031,
+      "peak_gpu_gib": null
+    },
+    "Первый сэмплер": {
+      "seconds": 28.181,
+      "peak_gpu_gib": 26.4033203125
+    },
+    "LatentUpscaleModelLoader #861": {
+      "seconds": 0.077,
+      "peak_gpu_gib": null
+    },
+    "MiniMaxH3LatentUpscaleWithModel #862": {
+      "seconds": 1.18,
+      "peak_gpu_gib": null
+    },
+    "Второй сэмплер": {
+      "seconds": 70.955,
+      "peak_gpu_gib": 30.9130859375
+    },
+    "DWDUltraFrameDecode #1097": {
+      "seconds": 0.937,
+      "peak_gpu_gib": null
+    },
+    "easy cleanGpuUsed #1099": {
+      "seconds": 0.441,
+      "peak_gpu_gib": null
+    },
+    "VAEDecodeAudio #827": {
+      "seconds": 0.392,
+      "peak_gpu_gib": null
+    },
+    "Запись HD": {
+      "seconds": 10.071,
+      "peak_gpu_gib": 2.6552734375
+    },
+    "FL_RIFE #1100": {
+      "seconds": 9.785,
+      "peak_gpu_gib": 4.1865234375
+    },
+    "RTXVideoSuperResolution #1101": {
+      "seconds": 4.109,
+      "peak_gpu_gib": 3.5458984375
+    },
+    "RTXVideoSuperResolution #1102": {
+      "seconds": 4.395,
+      "peak_gpu_gib": 3.5341796875
+    },
+    "RTXVideoSuperResolution #1103": {
+      "seconds": 3.562,
+      "peak_gpu_gib": 3.5341796875
+    },
+    "Запись Final": {
+      "seconds": 16.182,
+      "peak_gpu_gib": 2.6552734375
+    }
+  },
+  "peak_gpu_gib": 30.9130859375,
+  "cache": {
+    "node_count": 27,
+    "skipped_stages": [
+      "MiniMaxH3ReferenceToVideo #863",
+      "CLIPLoader #33",
+      "VAELoader #5",
+      "ResolutionSelector #112",
+      "ComfyMathExpression #66",
+      "PrimitiveFloat #111",
+      "PrimitiveStringMultiline #973",
+      "BranchNode #769",
+      "VHS_LoadAudioUpload #787",
+      "JWImageResizeByLongerSide #275",
+      "LoadImage #30",
+      "JWImageResizeByLongerSide #276",
+      "LoadImage #28",
+      "JWImageResizeByLongerSide #277",
+      "LoadImage #29",
+      "JWImageResizeByLongerSide #278",
+      "LoadImage #117",
+      "JWImageResizeByLongerSide #506",
+      "LoadImage #133",
+      "JWImageResizeByLongerSide #526",
+      "LoadImage #134",
+      "VHS_LoadVideo #974",
+      "MiniMaxH3CrispVAELoader #777",
+      "DWDUltraFrameLoader #816",
+      "UNETLoader #100",
+      "MiniMaxH3ReferenceToVideo #614",
+      "DWDUltraFrameConfig #860"
+    ],
+    "input_preparation_reused": true
+  },
+  "technical_check": "Full video and audio decode passed",
+  "visual_review": {
+    "Final": "Постобработка сохраняет запаздывание наезда. К 4,75 с лицо различимо, на промежуточных планах мягче выглядят глаза и волосы. В просмотренной выборке главным расхождением остаётся крупность плана; явного повторяющегося двойного контура не видно.",
+    "speech": "ASR распознал девять контрольных слов. Первое слово около 2,44 с, позже №19 и №20. На 1,6–2,1 с рот ещё почти закрыт. Пометка о синхронизации основана на кадрах и времени ASR; точность по фонемам не измерялась.",
+    "HD": "Три персонажа, кресло и изгиб ограждения узнаваемы. На 1,42 с передний персонаж ещё в кадре. На 2,08 с видно кресло почти целиком, хотя в превизе целевой персонаж уже занимает правую часть кадра крупно. Наезд запаздывает сильнее, чем у №02 и №20."
+  },
+  "technical_observations": {
+    "balanced_run": "0004",
+    "baseline_run": "0001",
+    "seed": 373057603020991,
+    "start_frame": false,
+    "reference_video_frames": 124,
+    "reference_rows_per_conditioning_branch": [
+      [
+        510,
+        512,
+        504,
+        520,
+        510,
+        510,
+        8140,
+        386
+      ],
+      [
+        510,
+        512,
+        504,
+        520,
+        510,
+        510,
+        8140,
+        386
+      ]
+    ],
+    "reference_order": [
+      "image",
+      "image",
+      "image",
+      "image",
+      "image",
+      "image",
+      "video",
+      "audio"
+    ],
+    "model_input_guard_passed": true,
+    "stage1_reference_check_scope": "Before sampling, reference latent dimensions and native packed row counts. Every first-pass model evaluation also checks ordered reference latents; for UltraFrame both passes are checked.",
+    "shift_video": 12,
+    "shift_audio": 6,
+    "standalone_draft_seconds": null,
+    "ic": false,
+    "decoder": "DWD direct pixels; native audio decode",
+    "stage2_reference_canvas": "Same as stage 1 to preserve reference dimensions; target latent at HD dimensions.",
+    "sigma_precision": "Values as displayed by the native tensor preview (four decimal places).",
+    "time_from_start_to_saved_video_seconds": {
+      "Draft": null,
+      "HD": 113.181,
+      "Final": 151.219
+    },
+    "time_vs_balanced_seconds": -86.436,
+    "fresh_sampler_nodes": true,
+    "time_measurement": "ComfyUI execution history for whole prompt; websocket node start to next node start for stages; device-wide VRAM sampled every ~2 s; source file last-write for saved video.",
+    "motion_metrics": {
+      "HD": {
+        "02": {
+          "n": 17,
+          "motion_compensated_luma_residual": 4.962,
+          "absolute_laplacian": 22.027
+        },
+        "21": {
+          "n": 17,
+          "motion_compensated_luma_residual": 2.631,
+          "absolute_laplacian": 16.401
+        }
+      },
+      "Final": {
+        "02": {
+          "n": 34,
+          "motion_compensated_luma_residual": 3.829,
+          "absolute_laplacian": 24.991
+        },
+        "21": {
+          "n": 34,
+          "motion_compensated_luma_residual": 2.264,
+          "absolute_laplacian": 18.155
+        }
+      }
+    },
+    "speech_check": {
+      "asr_matches_00": true,
+      "recognized_words": 9,
+      "first_word_seconds": 2.4400000000000004,
+      "last_word_seconds": 5.02
+    }
+  }
+}
