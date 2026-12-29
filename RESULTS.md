@@ -14,6 +14,7 @@
 | [0010](reports/0010.json) | 04 · De-Smear V3 | completed | — | 0.055 | 167.035 | 30.963 | 44 |
 | [0011](reports/0011.json) | 05 · De-Smear V3-B RF | completed | — | 0.048 | 166.011 | 30.932 | 45 |
 | [0012](reports/0012.json) | 06 · H3 Causal | completed | — | — | 60.871 | 8.377 | 39 |
+| [0013](reports/0013.json) | 07 · TaoMate RefVSR | completed | — | 52.951 | 123.993 | 30.955 | 40 |
 
 ## Generation time, seconds
 
@@ -30,6 +31,7 @@
 0010  █████████████████  167.035
 0011  █████████████████  166.011
 0012  ██████  60.871
+0013  ████████████  123.993
 ~~~
 
 ## Device-wide peak, GiB
@@ -47,6 +49,7 @@
 0010  ███████████████████████████████  30.963
 0011  ███████████████████████████████  30.932
 0012  ████████  8.377
+0013  ███████████████████████████████  30.955
 ~~~
 
 Stage time includes weight loading. GPU memory is sampled roughly every two seconds across the entire device. Cache reuse and skipped sampler stages affect elapsed time. Missing values are null in JSON.
