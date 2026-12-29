@@ -20,6 +20,7 @@
 | [0016](reports/0016.json) | 16 · 2D IC | completed | — | 80.676 | 143.546 | 29.189 | 43 |
 | [0017](reports/0017.json) | 17 · FaceRefine | completed | — | 81.396 | 187.566 | 31.160 | 49 |
 | [0018](reports/0018.json) | 09 · RES De-Smear IC 2 | completed | — | 19.218 | 184.964 | 31.160 | 43 |
+| [0019](reports/0019.json) | 00 · Euler 10 IC 4 | completed | 75.362 | 81.648 | 267.984 | 31.254 | 35 |
 
 ## Generation time, seconds
 
@@ -42,6 +43,7 @@
 0016  ██████████████  143.546
 0017  ███████████████████  187.566
 0018  ██████████████████  184.964
+0019  ███████████████████████████  267.984
 ~~~
 
 ## Device-wide peak, GiB
@@ -65,6 +67,7 @@
 0016  █████████████████████████████  29.189
 0017  ███████████████████████████████  31.160
 0018  ███████████████████████████████  31.160
+0019  ███████████████████████████████  31.254
 ~~~
 
 Stage time includes weight loading. GPU memory is sampled roughly every two seconds across the entire device. Cache reuse and skipped sampler stages affect elapsed time. Missing values are null in JSON.
