@@ -17,6 +17,7 @@
 | [0013](reports/0013.json) | 07 · TaoMate RefVSR | completed | — | 52.951 | 123.993 | 30.955 | 40 |
 | [0014](reports/0014.json) | 08 · VOVR Fast | completed | — | — | 154.197 | 10.096 | 39 |
 | [0015](reports/0015.json) | 15 · Steppe 4 | completed | — | — | 79.150 | 10.221 | 39 |
+| [0016](reports/0016.json) | 16 · 2D IC | completed | — | 80.676 | 143.546 | 29.189 | 43 |
 
 ## Generation time, seconds
 
@@ -36,6 +37,7 @@
 0013  ████████████  123.993
 0014  ███████████████  154.197
 0015  ████████  79.150
+0016  ██████████████  143.546
 ~~~
 
 ## Device-wide peak, GiB
@@ -56,6 +58,7 @@
 0013  ███████████████████████████████  30.955
 0014  ██████████  10.096
 0015  ██████████  10.221
+0016  █████████████████████████████  29.189
 ~~~
 
 Stage time includes weight loading. GPU memory is sampled roughly every two seconds across the entire device. Cache reuse and skipped sampler stages affect elapsed time. Missing values are null in JSON.
