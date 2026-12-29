@@ -306,5 +306,19 @@
     "input_preparation_reused": true
   },
   "technical_check": "Full video and audio decode passed",
-  "visual_review": null
+  "visual_review": null,
+  "technical_observations": {
+    "ref_kv": {
+      "full": 1,
+      "captured": 2,
+      "replayed": 7
+    }
+  },
+  "audio_check": {
+    "asr_matches_base": true,
+    "recognized_words": 9,
+    "first_word_seconds": 1.8599999999999994,
+    "last_word_seconds": 5.02,
+    "decoded_audio_matches_baseline": false
+  }
 }
