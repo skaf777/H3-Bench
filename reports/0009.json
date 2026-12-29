@@ -50,7 +50,13 @@
       "sampler": "euler",
       "scheduler": "piflow_4step",
       "sigma_source": "MiniMaxH3UpscaleSchedule",
-      "sigmas": null,
+      "sigmas": [
+        0.99654,
+        0.96445,
+        0.8993,
+        0.69565,
+        0
+      ],
       "steps": 4,
       "denoise": null,
       "inject": 1,
@@ -312,5 +318,15 @@
     "input_preparation_reused": true
   },
   "technical_check": "Full video and audio decode passed",
-  "visual_review": null
+  "visual_review": null,
+  "technical_observations": {
+    "visual_observation": "Wide framing persists at 3 s in HD and Final."
+  },
+  "audio_check": {
+    "asr_matches_base": true,
+    "recognized_words": 9,
+    "first_word_seconds": 1.0600000000000003,
+    "last_word_seconds": 4.62,
+    "decoded_audio_matches_baseline": false
+  }
 }
