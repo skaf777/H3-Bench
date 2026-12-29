@@ -1,5 +1,19 @@
 # MiniMax H3 · RTX 5090
 
+## Full-pass controls · RTX 5090
+
+Matched seed and warm reference preparation. All configured sampler steps executed. Two measurements per method, with the second round in reverse order.
+
+| Method | Runs | Median (s) | Min–max (s) | Peak GPU (GiB) |
+|---|---|---:|---:|---:|
+| 00 · Euler 10 IC 4 | [0019](reports/0019.json), [0024](reports/0024.json) | 269.032 | 267.984–270.080 | 31.25 |
+| 07 · TaoMate RefVSR | [0020](reports/0020.json), [0023](reports/0023.json) | 212.427 | 209.691–215.163 | 31.25 |
+| 13 · Euler 10 IC 3 | [0021](reports/0021.json), [0022](reports/0022.json) | 253.500 | 248.987–258.012 | 31.25 |
+
+For this scene, 07 (TaoMate RefVSR) reduced median end-to-end time by 56.605 s (21.0%) versus 00. Configuration: hybrid INT8, Euler/simple 10 at denoise 1, TaoMate PCA r16 at strength 1, two Euler refinement steps at sigma 0.5. All 24 finals: 2112×1200, 247 frames at 48 fps with AAC. Method 13 retained the base spatial upscale and used three IC steps. Viewer assessments remain open.
+
+## Individual runs
+
 | Run | Method | Status | Sampler 1, s | Sampler 2, s | Total, s | Peak, GiB | Cached |
 |---|---|---|---:|---:|---:|---:|---:|
 | [0001](reports/0001.json) | 00 · 00 Euler 10 + IC 4 / 3D | completed | 83.288 | 84.052 | 287.001 | 31.189 | 28 |
