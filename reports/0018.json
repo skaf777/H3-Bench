@@ -50,7 +50,11 @@
       "sampler": "MiniMaxH3DMADReNoiseSampler",
       "scheduler": "distilled_2step",
       "sigma_source": "MiniMaxH3UpscaleSchedule",
-      "sigmas": null,
+      "sigmas": [
+        0.8,
+        0.42,
+        0
+      ],
       "steps": 2,
       "denoise": null,
       "inject": 0.42,
@@ -341,5 +345,15 @@
     "input_preparation_reused": true
   },
   "technical_check": "Full video and audio decode passed",
-  "visual_review": null
+  "visual_review": null,
+  "technical_observations": {
+    "temporal_denoise_steps_executed": 2
+  },
+  "audio_check": {
+    "asr_matches_base": true,
+    "recognized_words": 9,
+    "first_word_seconds": 1.8000000000000003,
+    "last_word_seconds": 5.0,
+    "decoded_audio_matches_baseline": false
+  }
 }
