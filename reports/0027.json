@@ -1,0 +1,410 @@
+{
+  "run": "0027",
+  "method_id": "20",
+  "method": "AnyFlow 2.0 Ref2VA",
+  "model": "minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors",
+  "active_loras": [
+    {
+      "model": "minimax_h3_turbo_v4_step600_ema.safetensors",
+      "strength": 0.15,
+      "clip_strength": null
+    },
+    {
+      "model": "minimax_h3_dmad_full_dareties_v4_step600_comfy_fro.safetensors",
+      "strength": 0.78,
+      "clip_strength": 0.78
+    },
+    {
+      "model": "MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_10.safetensors",
+      "strength": 0.85,
+      "clip_strength": 0.85
+    },
+    {
+      "model": "Orion-Expedition-H3.safetensors",
+      "strength": 0.6,
+      "clip_strength": 0.6
+    },
+    {
+      "model": "minimax_h3_open_regenerate_2k_ic_lora_avg_rank_21_bf16.safetensors",
+      "strength": 1,
+      "clip_strength": null
+    },
+    {
+      "model": "minimax_h3_lms_v1.0_r64.safetensors",
+      "strength": 0.7,
+      "clip_strength": null
+    },
+    {
+      "model": "AnyFlow2-H3-Ref2VA-33B-4step.pt",
+      "strength": 1,
+      "clip_strength": null
+    }
+  ],
+  "passes": [
+    {
+      "sampler": "euler",
+      "scheduler": "AnyFlow2Sigmas ref2va",
+      "sigma_source": "AnyFlow2Sigmas",
+      "sigmas": [
+        1.0,
+        0.9689,
+        0.9057,
+        0.7059,
+        0.0
+      ],
+      "steps": 4,
+      "denoise": 1,
+      "inject": null,
+      "observed_progress_max": 4
+    },
+    {
+      "sampler": "euler",
+      "scheduler": "simple",
+      "sigma_source": "BasicScheduler",
+      "sigmas": null,
+      "steps": 4,
+      "denoise": 0.3,
+      "inject": null,
+      "observed_progress_max": 4
+    }
+  ],
+  "acceleration_and_upscale": [
+    {
+      "method": "ModelAttentionBackend",
+      "parameters": {
+        "attention": "comfy kitchen attention"
+      }
+    },
+    {
+      "method": "BlockSparseAttention",
+      "parameters": {
+        "selection": "sol-attn",
+        "selection.tau": 1.3,
+        "min_tokens": 12288
+      }
+    },
+    {
+      "method": "MinimaxH3LatentUpscaler3D",
+      "parameters": {
+        "model_name": "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
+        "mode": "megapixels",
+        "mode.megapixels": 2,
+        "align": 32,
+        "precision": "fp16"
+      }
+    },
+    {
+      "method": "FL_RIFE",
+      "parameters": {
+        "multiplier": 2,
+        "ensemble": true,
+        "ckpt_name": "rife49"
+      }
+    },
+    {
+      "method": "RTXVideoSuperResolution",
+      "parameters": {
+        "strength": 1,
+        "quality": "ULTRA"
+      }
+    },
+    {
+      "method": "RTXVideoSuperResolution",
+      "parameters": {
+        "strength": 1,
+        "quality": "DENOISE_MEDIUM"
+      }
+    },
+    {
+      "method": "RTXVideoSuperResolution",
+      "parameters": {
+        "strength": 1,
+        "quality": "DEBLUR_MEDIUM"
+      }
+    }
+  ],
+  "final_processing": "RIFE49 x2 ensemble; NVIDIA ULTRA x1.1, DENOISE_MEDIUM, DEBLUR_MEDIUM",
+  "user_assessment": null,
+  "user_decision": null,
+  "status": "completed",
+  "error_category": null,
+  "total_seconds": 191.368,
+  "outputs": {
+    "Draft": {
+      "width": 960,
+      "height": 544,
+      "fps": 24,
+      "frames": 124,
+      "sound": "aac",
+      "duration": "5.166667",
+      "audio_duration": "5.152000"
+    },
+    "HD": {
+      "width": 1920,
+      "height": 1088,
+      "fps": 24,
+      "frames": 124,
+      "sound": "aac",
+      "duration": "5.166667",
+      "audio_duration": "5.152000"
+    },
+    "Final": {
+      "width": 2112,
+      "height": 1200,
+      "fps": 48,
+      "frames": 247,
+      "sound": "aac",
+      "duration": "5.145833",
+      "audio_duration": "5.120000"
+    }
+  },
+  "stages": {
+    "Подготовка": {
+      "seconds": 0.858,
+      "peak_gpu_gib": 17.6845703125
+    },
+    "KSamplerSelect #819": {
+      "seconds": 0.064,
+      "peak_gpu_gib": null
+    },
+    "SeedGenerator #213": {
+      "seconds": 0.043,
+      "peak_gpu_gib": null
+    },
+    "RandomNoise #821": {
+      "seconds": 0.034,
+      "peak_gpu_gib": null
+    },
+    "H3BenchGuard #865": {
+      "seconds": 0.032,
+      "peak_gpu_gib": null
+    },
+    "BasicGuider #820": {
+      "seconds": 0.033,
+      "peak_gpu_gib": null
+    },
+    "Первый сэмплер": {
+      "seconds": 28.386,
+      "peak_gpu_gib": 30.9345703125
+    },
+    "LTXVSeparateAVLatent #825": {
+      "seconds": 0.034,
+      "peak_gpu_gib": null
+    },
+    "VAEDecode #826": {
+      "seconds": 2.594,
+      "peak_gpu_gib": 29.0595703125
+    },
+    "VAEDecodeAudio #827": {
+      "seconds": 0.463,
+      "peak_gpu_gib": null
+    },
+    "Запись Draft": {
+      "seconds": 3.014,
+      "peak_gpu_gib": 28.5908203125
+    },
+    "MiniMaxH3TurboLoRA #270": {
+      "seconds": 0.147,
+      "peak_gpu_gib": null
+    },
+    "Lora Loader (LoraManager) #349": {
+      "seconds": 1.253,
+      "peak_gpu_gib": null
+    },
+    "LoraLoaderModelOnly #439": {
+      "seconds": 0.385,
+      "peak_gpu_gib": 28.5908203125
+    },
+    "LoraLoaderModelOnly #441": {
+      "seconds": 0.37,
+      "peak_gpu_gib": null
+    },
+    "BlockSparseAttention #440": {
+      "seconds": 0.857,
+      "peak_gpu_gib": null
+    },
+    "easy cleanGpuUsed #1088": {
+      "seconds": 0.587,
+      "peak_gpu_gib": null
+    },
+    "BasicScheduler #1090": {
+      "seconds": 0.132,
+      "peak_gpu_gib": null
+    },
+    "MinimaxH3LatentUpscaler3D #1082": {
+      "seconds": 3.892,
+      "peak_gpu_gib": 16.3095703125
+    },
+    "LTXVConcatAVLatent #1083": {
+      "seconds": 0.05,
+      "peak_gpu_gib": null
+    },
+    "MiniMaxH3ReferenceToVideo #1084": {
+      "seconds": 16.531,
+      "peak_gpu_gib": 14.2783203125
+    },
+    "BasicGuider #1091": {
+      "seconds": 0.029,
+      "peak_gpu_gib": null
+    },
+    "Второй сэмплер": {
+      "seconds": 81.955,
+      "peak_gpu_gib": 30.9345703125
+    },
+    "LTXVSeparateAVLatent #1096": {
+      "seconds": 0.033,
+      "peak_gpu_gib": null
+    },
+    "VAEDecode #1097": {
+      "seconds": 5.673,
+      "peak_gpu_gib": 28.4736328125
+    },
+    "Запись HD": {
+      "seconds": 11.142,
+      "peak_gpu_gib": 20.7548828125
+    },
+    "easy cleanGpuUsed #1099": {
+      "seconds": 0.517,
+      "peak_gpu_gib": null
+    },
+    "FL_RIFE #1100": {
+      "seconds": 7.914,
+      "peak_gpu_gib": 4.2236328125
+    },
+    "RTXVideoSuperResolution #1101": {
+      "seconds": 4.598,
+      "peak_gpu_gib": 3.5830078125
+    },
+    "RTXVideoSuperResolution #1102": {
+      "seconds": 3.311,
+      "peak_gpu_gib": 3.6025390625
+    },
+    "RTXVideoSuperResolution #1103": {
+      "seconds": 3.497,
+      "peak_gpu_gib": 3.6025390625
+    },
+    "Запись Final": {
+      "seconds": 12.939,
+      "peak_gpu_gib": 2.6923828125
+    }
+  },
+  "peak_gpu_gib": 30.9345703125,
+  "cache": {
+    "node_count": 28,
+    "skipped_stages": [
+      "MiniMaxH3ReferenceToVideo #614",
+      "CLIPLoader #33",
+      "VAELoader #5",
+      "ResolutionSelector #112",
+      "ComfyMathExpression #66",
+      "PrimitiveFloat #111",
+      "PrimitiveStringMultiline #973",
+      "BranchNode #769",
+      "VHS_LoadAudioUpload #787",
+      "JWImageResizeByLongerSide #275",
+      "LoadImage #30",
+      "JWImageResizeByLongerSide #276",
+      "LoadImage #28",
+      "JWImageResizeByLongerSide #277",
+      "LoadImage #29",
+      "JWImageResizeByLongerSide #278",
+      "LoadImage #117",
+      "JWImageResizeByLongerSide #506",
+      "LoadImage #133",
+      "JWImageResizeByLongerSide #526",
+      "LoadImage #134",
+      "VHS_LoadVideo #974",
+      "MiniMaxH3CrispVAELoader #777",
+      "AnyFlow2LoraLoader #816",
+      "MiniMaxH3SigmaShift #282",
+      "ModelAttentionBackend #120",
+      "UNETLoader #100",
+      "AnyFlow2Sigmas #817"
+    ],
+    "input_preparation_reused": true
+  },
+  "technical_check": "Full video and audio decode passed",
+  "visual_review": {
+    "speech": "ASR распознал девять контрольных слов. Первое слово около 2,14 с. На 1,92 с губы почти сомкнуты, затем открываются. Точность по отдельным фонемам не измерялась.",
+    "HD": "Три персонажа, направление наезда и уход переднего персонажа из кадра сохранены. На 1,42–2,08 с план шире №02 и №00. Изменились проём и ограждение, вместо прибрежного города преобладает открытое море.",
+    "Final": "RIFE и NVIDIA сохраняют расстановку из HD. У лица читаются брови и контур носа, устойчивого двойного контура в выборке не видно. Из-за меньшего масштаба лица напрямую сравнивать мелкую фактуру кожи сложно."
+  },
+  "technical_observations": {
+    "balanced_run": "0004",
+    "baseline_run": "0001",
+    "seed": 373057603020991,
+    "start_frame": false,
+    "reference_video_frames": 124,
+    "reference_rows_per_conditioning_branch": [
+      [
+        510,
+        512,
+        504,
+        520,
+        510,
+        510,
+        8140,
+        386
+      ]
+    ],
+    "reference_order": [
+      "image",
+      "image",
+      "image",
+      "image",
+      "image",
+      "image",
+      "video",
+      "audio"
+    ],
+    "model_input_guard_passed": true,
+    "stage1_reference_check_scope": "Before sampling, reference latent dimensions and native packed row counts. Every first-pass model evaluation also checks ordered reference latents; for UltraFrame both passes are checked.",
+    "first_pass_adapter_only": "AnyFlow2-H3-Ref2VA-33B-4step.pt",
+    "ic_model_branch": "Original Balanced IC branch without AnyFlow head",
+    "shift_video": 12,
+    "shift_audio": 3,
+    "cfg": 1,
+    "sigma_precision": "Values as displayed by the native tensor preview (four decimal places).",
+    "weights_patched_by_loader": 364,
+    "time_from_start_to_saved_video_seconds": {
+      "Draft": 35.482,
+      "HD": 157.695,
+      "Final": 191.287
+    },
+    "time_vs_balanced_seconds": -46.368,
+    "fresh_sampler_nodes": true,
+    "time_measurement": "ComfyUI execution history for whole prompt; websocket node start to next node start for stages; device-wide VRAM sampled every ~2 s; source file last-write for saved video.",
+    "motion_metrics": {
+      "HD": {
+        "02": {
+          "n": 17,
+          "motion_compensated_luma_residual": 4.962,
+          "absolute_laplacian": 22.027
+        },
+        "20": {
+          "n": 17,
+          "motion_compensated_luma_residual": 4.097,
+          "absolute_laplacian": 19.143
+        }
+      },
+      "Final": {
+        "02": {
+          "n": 34,
+          "motion_compensated_luma_residual": 3.829,
+          "absolute_laplacian": 24.991
+        },
+        "20": {
+          "n": 34,
+          "motion_compensated_luma_residual": 3.142,
+          "absolute_laplacian": 20.654
+        }
+      }
+    },
+    "speech_check": {
+      "asr_matches_00": true,
+      "recognized_words": 9,
+      "first_word_seconds": 2.1399999999999997,
+      "last_word_seconds": 5.04
+    }
+  }
+}
