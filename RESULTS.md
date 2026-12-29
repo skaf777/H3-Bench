@@ -22,6 +22,7 @@
 | [0018](reports/0018.json) | 09 · RES De-Smear IC 2 | completed | — | 19.218 | 184.964 | 31.160 | 43 |
 | [0019](reports/0019.json) | 00 · Euler 10 IC 4 | completed | 75.362 | 81.648 | 267.984 | 31.254 | 35 |
 | [0020](reports/0020.json) | 07 · TaoMate RefVSR | completed | 75.723 | 52.993 | 209.691 | 31.254 | 38 |
+| [0021](reports/0021.json) | 13 · Euler 10 IC 3 | completed | 75.463 | 62.974 | 258.012 | 31.254 | 35 |
 
 ## Generation time, seconds
 
@@ -46,6 +47,7 @@
 0018  ██████████████████  184.964
 0019  ███████████████████████████  267.984
 0020  █████████████████████  209.691
+0021  ██████████████████████████  258.012
 ~~~
 
 ## Device-wide peak, GiB
@@ -71,6 +73,7 @@
 0018  ███████████████████████████████  31.160
 0019  ███████████████████████████████  31.254
 0020  ███████████████████████████████  31.254
+0021  ███████████████████████████████  31.254
 ~~~
 
 Stage time includes weight loading. GPU memory is sampled roughly every two seconds across the entire device. Cache reuse and skipped sampler stages affect elapsed time. Missing values are null in JSON.
