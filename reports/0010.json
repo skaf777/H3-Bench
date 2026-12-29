@@ -343,5 +343,16 @@
     "input_preparation_reused": true
   },
   "technical_check": "Full video and audio decode passed",
-  "visual_review": null
+  "visual_review": null,
+  "technical_observations": {
+    "temporal_denoise_steps_executed": 0,
+    "reason": "All-zero motion mask"
+  },
+  "audio_check": {
+    "asr_matches_base": true,
+    "recognized_words": 9,
+    "first_word_seconds": 1.9199999999999995,
+    "last_word_seconds": 5.0,
+    "decoded_audio_matches_baseline": false
+  }
 }
